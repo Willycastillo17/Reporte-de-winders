@@ -27,7 +27,8 @@ img{max-width:100%;background:#fff;border-radius:4px}.p{color:var(--warn)}.ok{co
 <label>Posición<select id="posicion"><option value="">Elija línea</option></select></label>
 <label>Reportado por<input id="quien"></label>
 <label>Fecha y hora del reporte<input id="hora" type="datetime-local"></label>
-<label class="w">Turno<select id="turno"><option value="">Seleccione</option><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option><option>Turno 4</option></select></label>
+<label>Turno<select id="turno"><option value="">Seleccione</option><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option><option>Turno 4</option></select></label>
+<label>N° de serie de winder<input id="serie" maxlength="30"></label>
 <label class="w">Falla observada<textarea id="falla" rows="3"></textarea></label></div></section>
 <h2>Firmas</h2><div id="firmas"></div>
 <label class="no">Nombre del archivo PDF (opcional)<input id="archivo" maxlength="80" placeholder="Ej. Winder A1 turno 2"></label>
@@ -37,7 +38,7 @@ img{max-width:100%;background:#fff;border-radius:4px}.p{color:var(--warn)}.ok{co
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const ROLES=["Operador","Supervisor","Ingeniero de turno","Supervisor de mantenimiento"];
-const CAMPOS=["linea","posicion","quien","hora","turno","falla"];
+const CAMPOS=["linea","posicion","quien","hora","turno","falla","serie"];
 const POS={A1:12,A2:2,A3:2,A4:8,A5:8,B1:12,B2:2,B3:2,B4:8,B5:8,C1:12,C2:4,C3:8,C4:8};
 const $=i=>document.getElementById(i);
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
@@ -116,6 +117,7 @@ $("pdf").onclick=async()=>{
     P.setFontSize(16).text("Reporte de winder defectuosa",15,18);P.setLineWidth(1).line(15,22,201,22);P.setLineWidth(.2);
     const v=k=>k=="hora"?fecha($(k).value):$(k).value;
     [["Línea","linea"],["Posición","posicion"],["Turno","turno"],["Reportado por","quien"],["Fecha y hora","hora"]].forEach(([t,k],i)=>{const y=28+i*10;P.rect(15,y,50,10).rect(65,y,136,10);P.setFontSize(11).text(t,18,y+6.5);P.text(v(k),68,y+6.5)});
+    P.line(105,48,105,58).line(145,48,145,58);P.text("N° de serie",108,54.5);P.text(v("serie"),148,54.5);
     P.text("Falla observada",15,86);P.rect(15,89,186,45);P.text(P.splitTextToSize(v("falla"),180).slice(0,8),18,95);
     ROLES.forEach((rol,i)=>{
       const x=15+(i%2)*95,y=142+Math.floor(i/2)*55,p=pads[i];
