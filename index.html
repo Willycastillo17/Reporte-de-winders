@@ -1,314 +1,142 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Dashboard POY · Calidad por lote</title>
-<meta name="theme-color" content="#0e1419"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="POY">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1419'/%3E%3Crect x='12' y='34' width='9' height='18' fill='%234c9ef7'/%3E%3Crect x='27' y='22' width='9' height='30' fill='%234c9ef7'/%3E%3Crect x='42' y='12' width='9' height='40' fill='%234c9ef7'/%3E%3C/svg%3E">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reporte de winder defectuosa</title>
+<meta name="claude:search" content="Formato digital para reportar una winder defectuosa en planta. Se registra línea, posición, quién reporta y la hora, y firman operador, supervisor, ingeniero de turno y supervisor de mantenimiento. Similar a una bitácora de entrega de turno.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f8;--card:#fff;--tx:#18222d;--mu:#68768a;--bd:#dce2ea;--ac:#1a6fd4;--ac2:#e8780f;--ok:#1b9a58;--bad:#d44444;--warn:#cf9a14;--gr:#e5eaf0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1419;--card:#17212a;--tx:#e6edf3;--mu:#8e9db0;--bd:#2a3743;--ac:#4c9ef7;--ac2:#f2a24d;--ok:#3ec47e;--bad:#f26a6a;--warn:#e8bb3d;--gr:#25313c}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1419;--card:#17212a;--tx:#e6edf3;--mu:#8e9db0;--bd:#2a3743;--ac:#4c9ef7;--ac2:#f2a24d;--ok:#3ec47e;--bad:#f26a6a;--warn:#e8bb3d;--gr:#25313c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 16px 32px;max-width:1500px;margin:auto}
-h1{font-size:20px;margin:6px 0 2px}h2{font-size:15px;margin:0 0 8px}h3{font-size:13px;margin:0 0 6px}.mu{color:var(--mu);font-size:12px}
-.bar,.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-label{display:flex;flex-direction:column;font-size:11px;color:var(--mu);gap:3px}label.k{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--tx)}
-select{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);min-width:150px;max-width:340px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:3px 10px;font-size:12px}.chip b{color:var(--ac)}
-.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600;font-size:11px;position:sticky;top:0;background:var(--card)}
-th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:var(--gr)}tr.sel{background:var(--gr);font-weight:600}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--bd)}.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}.t-bad{color:var(--bad)}.t-warn{color:var(--warn)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.tabs button{font:inherit;font-size:12px;padding:5px 11px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.cv{position:relative;height:300px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}.g3 .card{margin:0}.g3 .cv{height:250px}
-.hide{display:none}.sc{max-height:340px;overflow:auto}.btn{font:inherit;font-size:13px;padding:7px 14px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}.btn:hover{opacity:.88}
-.drop{display:block;border:2px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;cursor:pointer;transition:.15s}.drop:hover,.drop.on{border-color:var(--ac);background:var(--gr)}.drop b{font-size:15px}
-.pg{height:8px;border-radius:4px;background:var(--gr);overflow:hidden;margin-top:10px}.pg>i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}.er{color:var(--bad);margin-top:8px;font-size:13px}
-#ld.mini .drop{padding:10px 14px}#ld.mini h2{display:none}
-
-</style></head><body>
-<h1>Dashboard de calidad POY</h1><div class="mu" id="sub"></div>
-<!--LOAD:START-->
-<div class="card" id="ld"><h2>Cargar archivo base</h2>
-<label class="drop" id="dz" for="fi"><b>Selecciona o arrastra aquí el Excel base (DATA POY … .xlsb)</b><br><span class="mu">Se procesa en tu equipo: el archivo no se sube a ningún servidor. Se filtran las columnas, los lotes, las especificaciones y los valores atípicos automáticamente.</span></label>
-<input type="file" id="fi" accept=".xlsb" hidden>
-<div class="pg hide" id="pg"><i></i></div><div class="mu" id="pm"></div><div class="er" id="er"></div></div>
-<!--LOAD:END-->
-<div id="app" class="hide">
-<div class="bar">
-<label>Lote de POY<select id="fl"></select></label><label>Día<select id="fd"></select></label><label>Tipo de prueba<select id="ft"></select></label>
-<label class="k"><input type="checkbox" id="fc" checked>Excluir valores atípicos</label><!--BTN:START--><button id="dl" class="btn">⬇ Exportar HTML</button><!--BTN:END--></div>
-<div class="chips" id="info"></div>
-<div class="card"><h2 id="tt">Resultados por prueba</h2><div class="ov sc"><table id="tb"></table></div><div class="mu" style="margin-top:6px">Clic en una fila para analizarla en las gráficas. Punto verde: dentro de especificación · amarillo: hasta 10 % fuera · rojo: más de 10 % fuera. σ = desviación estándar muestral. Cpk calculado con los límites mín/máx de la especificación del lote.</div></div>
-<div class="tabs" id="mc"></div>
-<div class="card"><h3 id="t1">Denier (den) · promedio por día ± 1 σ</h3><div class="mu" id="nd"></div><div class="cv"><canvas id="c1"></canvas></div></div>
-<div class="card"><h3 id="t2">Denier (den) · comportamiento del lote: cada medición, con promedio y ±3 σ</h3><div class="cv"><canvas id="c2"></canvas></div></div>
-<div class="g3"><div class="card"><h3>Distribución (% de mediciones)</h3><div class="cv"><canvas id="c3"></canvas></div></div>
-<div class="card"><h3>Desviación estándar por día</h3><div class="cv"><canvas id="c4"></canvas></div></div>
-<div class="card"><h3>Promedio por posición (Pos)</h3><div class="cv"><canvas id="c5"></canvas></div></div></div>
-<div class="card"><h3 id="t6">Resumen diario · Denier (den)</h3><div class="ov sc"><table id="td"></table></div></div>
-</div>
-<!--WK:START--><script type="text/js-worker" id="wk">
-/* ===== Lector de .xlsb/.xlsx (ZIP + BIFF12) y transformación POY -> datos del dashboard ===== */
-const METRICS=[{n:'Denier',u:'den',d:1,h:'denier'},{n:'Max Force',u:'gf',d:1,h:'maxforce'},{n:'Tenacity',u:'gf/den',d:2,h:'tenacity'},{n:'Tenacity 60',u:'gf/den',d:2,h:'tenacity60'},{n:'Elongation',u:'%',d:1,h:'elongation'},{n:'OPU',u:'%',d:2,h:'opu'},{n:'Shrinkage',u:'%',d:1,h:'shrinkage'},{n:'Dynafil CN',u:'',d:1,h:'dynafil cn'},{n:'Dynafil CV%',u:'%',d:2,h:'dynafil cv%'},{n:'Covafil CVM',u:'',d:2,h:'covafil cvm'},{n:'Covafil U%',u:'%',d:2,h:'covafil u%'},{n:'Knots/m',u:'n/m',d:1,h:'knots/m'}];
-const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
-const u16=new TextDecoder('utf-16le');
-
-async function readU8(blob,start,len){return new Uint8Array(await blob.slice(start,start+len).arrayBuffer())}
-async function zipEntries(blob){
-  const n=Math.min(blob.size,66000),tail=await readU8(blob,blob.size-n,n),dv=new DataView(tail.buffer,tail.byteOffset,tail.byteLength);
-  let p=tail.length-22;while(p>=0&&dv.getUint32(p,true)!==0x06054b50)p--;
-  if(p<0)throw new Error('El archivo no es un Excel .xlsb válido.');
-  const total=dv.getUint16(p+10,true),cdSize=dv.getUint32(p+12,true),cdOff=dv.getUint32(p+16,true);
-  if(cdOff===0xFFFFFFFF||total===0xFFFF)throw new Error('Archivo ZIP64 no soportado.');
-  const cd=await readU8(blob,cdOff,cdSize),c=new DataView(cd.buffer,cd.byteOffset,cd.byteLength),E={};let o=0;
-  while(o+46<=cd.length&&c.getUint32(o,true)===0x02014b50){
-    const nl=c.getUint16(o+28,true),xl=c.getUint16(o+30,true),cl=c.getUint16(o+32,true);
-    const name=new TextDecoder().decode(cd.subarray(o+46,o+46+nl));
-    E[name]={method:c.getUint16(o+10,true),csize:c.getUint32(o+20,true),usize:c.getUint32(o+24,true),off:c.getUint32(o+42,true)};
-    o+=46+nl+xl+cl}
-  return E}
-async function entryStream(blob,e){
-  const h=await readU8(blob,e.off,30),dv=new DataView(h.buffer,h.byteOffset,30);
-  const st=e.off+30+dv.getUint16(26,true)+dv.getUint16(28,true);
-  let s=blob.slice(st,st+e.csize).stream();
-  if(e.method===8)s=s.pipeThrough(new DecompressionStream('deflate-raw'));
-  else if(e.method!==0)throw new Error('Compresión ZIP no soportada.');
-  return s}
-async function entryText(blob,e){const rd=(await entryStream(blob,e)).getReader(),P=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;P.push(value);n+=value.length}const o=new Uint8Array(n);let k=0;for(const v of P){o.set(v,k);k+=v.length}return o}
-
-/* recorrido de registros BIFF12 */
-async function eachRecord(stream,cb){
-  const rd=stream.getReader();let buf=null;
-  for(;;){
-    const{done,value}=await rd.read();if(done)break;
-    let b=value;if(buf&&buf.length){b=new Uint8Array(buf.length+value.length);b.set(buf);b.set(value,buf.length)}
-    const n=b.length,dv=new DataView(b.buffer,b.byteOffset,n);let p=0;
-    while(p<n){
-      let q=p,t=b[q++];
-      if(t&0x80){if(q>=n)break;t=(t&0x7f)|((b[q++]&0x7f)<<7)}
-      let sz=0,sh=0,ok=false;
-      for(let k=0;k<4;k++){if(q>=n)break;const c=b[q++];sz+=(c&0x7f)*(1<<sh);sh+=7;if(!(c&0x80)){ok=true;break}}
-      if(!ok||q+sz>n)break;
-      cb(t,b,dv,q,sz);p=q+sz}
-    buf=p<n?b.slice(p):null}}
-const wstr=(b,dv,q)=>{const l=dv.getUint32(q,true);return u16.decode(b.subarray(q+4,q+4+2*l))};
-
-async function readSST(blob,e){const S=[];await eachRecord(await entryStream(blob,e),(t,b,dv,q,sz)=>{if(t===19)S.push(wstr(b,dv,q+1))});return S}
-async function readSheetNames(blob,E){
-  const wb=E['xl/workbook.bin'],rl=E['xl/_rels/workbook.bin.rels'];if(!wb||!rl)throw new Error('No parece un libro .xlsb (falta workbook.bin).');
-  const xml=new TextDecoder().decode(await entryText(blob,rl)),rel={};
-  for(const m of xml.matchAll(/<Relationship\b[^>]*>/g)){const id=/\bId="([^"]*)"/.exec(m[0]),tg=/\bTarget="([^"]*)"/.exec(m[0]);if(id&&tg)rel[id[1]]=tg[1]}
-  const out=[];await eachRecord(await entryStream(blob,wb),(t,b,dv,q)=>{if(t===156){const id=wstr(b,dv,q+8);const nm=wstr(b,dv,q+8+4+2*dv.getUint32(q+8,true));let tg=rel[id]||'';tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg;out.push({name:nm,path:tg})}});
-  return out}
-
-/* lee una hoja; wantCol(c) decide qué columnas capturar; onRow(r,cells) recibe {col:valor} */
-async function scanSheet(blob,e,sst,wantCol,onRow,progress){
-  let row=-1,cells=null,seen=0;const total=e.usize||1;
-  const flush=()=>{if(cells){onRow(row,cells);cells=null}};
-  const put=(c,v)=>{if(v==null)return;(cells||(cells={}))[c]=v};
-  await eachRecord(await entryStream(blob,e),(t,b,dv,q,sz)=>{
-    if(t===0){flush();row=dv.getUint32(q,true);return}
-    if(t<2||t>9)return;
-    const c=dv.getUint32(q,true);if(!wantCol(c))return;
-    switch(t){
-      case 2:{const rk=dv.getUint32(q+8,true);let v;if(rk&2)v=(rk|0)>>2;else{const t8=new DataView(new ArrayBuffer(8));t8.setUint32(4,rk&0xFFFFFFFC,true);v=t8.getFloat64(0,true)}if(rk&1)v/=100;put(c,v);break}
-      case 5:case 9:put(c,dv.getFloat64(q+8,true));break;
-      case 6:case 8:put(c,wstr(b,dv,q+8));break;
-      case 7:put(c,sst[dv.getUint32(q+8,true)]);break}
-  });
-  flush()}
-
-const pct=(s,p)=>{const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
-const num=x=>{if(x==null)return null;if(typeof x==='number')return isFinite(x)?x:null;const s=String(x).trim();if(!s)return null;const v=Number(s);return isFinite(v)?v:null};
-const r3=x=>Math.round(x*1000)/1000;
-function tipoName(s){const t=norm(s).toUpperCase();if(!t)return'Sin tipo';if(t.startsWith('ESPEC'))return'Especial';if(t.startsWith('REGULAR'))return'Regular';if(t.startsWith('SEGUIM'))return'Seguimiento';if(t.startsWith('PRIMER'))return'Primer doffing';return t.charAt(0)+t.slice(1).toLowerCase()}
-function modeOf(a){const c=new Map();for(const v of a)c.set(v,(c.get(v)||0)+1);let best='',bn=0;for(const[v,n]of c)if(n>bn){best=v;bn=n}return best}
-
-/* Hoja con SPEC / MIN / MAX por lote */
-const SPEC_MAP=[[0,5,3],[2,6,4],[3,7,5],[4,8,6],[5,9,7],[6,10,8],[7,11,9],[8,12,10],[9,13,11],[10,14,12],[11,15,13]]; // [métrica, col en Spec, col en Hspec]
-function specTable(rows,lotCol,typeCol,spCol,useH){
-  const T={};
-  for(const r of rows){const lot=r[lotCol],ty=r[typeCol];if(!lot||(ty!=='SPEC'&&ty!=='MIN'&&ty!=='MAX'))continue;
-    const k=String(lot).trim();const o=T[k]||(T[k]={sp:null});if(o[ty])continue;o[ty]=r;if(ty==='SPEC'&&spCol!=null)o.name=r[spCol]}
-  const out={};
-  for(const lot in T){const o=T[lot],sp={};
-    for(const[m,cs,ch]of SPEC_MAP){const c=useH?ch:cs;const a=['MIN','SPEC','MAX'].map(k=>o[k]&&typeof o[k][c]==='number'?r3(o[k][c]):null);if(a.some(x=>x!=null))sp[m]=a}
-    out[lot]={sp,name:o.name}}
-  return out}
-
-function buildD(rec,specs,hspecs){
-  // rec: [{f,t,l,c,e,p,b,v:[12]}]  (ya filtradas: con lote y al menos una medición distinta de 0)
-  const lots=[...new Set(rec.map(r=>r.lot))].sort(),li=new Map(lots.map((n,i)=>[n,i]));
-  rec.forEach((r,i)=>{r.li=li.get(r.lot);r.ord=i});
-  rec.sort((a,b)=>a.li-b.li||a.f-b.f||a.ord-b.ord);
-  const tps=[...new Set(rec.map(r=>r.tn))].sort(),ti=new Map(tps.map((n,i)=>[n,i]));
-  const N=rec.length,D={m:METRICS.map(({n,u,d})=>({n,u,d})),ls:[],tp:tps,sp:{},min:Infinity,max:-Infinity,d:new Array(N),l:new Array(N),t:new Array(N),p:new Array(N),b:new Array(N),v:METRICS.map(()=>new Array(N)),f:new Array(N).fill(0)};
-  rec.forEach((r,i)=>{D.d[i]=r.f;D.l[i]=r.li;D.t[i]=ti.get(r.tn);D.p[i]=r.p;D.b[i]=r.b;for(let j=0;j<12;j++)D.v[j][i]=r.v[j];if(r.f<D.min)D.min=r.f;if(r.f>D.max)D.max=r.f});
-  // lotes (rangos contiguos tras ordenar)
-  let a=0;
-  for(let k=0;k<lots.length;k++){let z=a;while(z<N&&D.l[z]===k)z++;
-    const colors=[],specsTxt=[];
-    for(let i=a;i<z;i++){const r=rec[i];if(r.c)colors.push(r.c);if(r.e)specsTxt.push(r.e)}
-    const good=specsTxt.map(s=>s.replace(/^PPY\s+/i,'').replace(/\s+/g,' ').trim()).filter(s=>/\s/.test(s)&&/\d/.test(s));
-    const sp0=specs[lots[k]]||hspecs[lots[k]];
-    let s=modeOf(good);if(!s&&sp0&&sp0.name)s=String(sp0.name).replace(/^PPY\s+/i,'').replace(/\s+/g,' ').trim();
-    D.ls.push({n:lots[k],s:s||'—',c:modeOf(colors)||'—',b:D.d[a],e:D.d[z-1]});
-    if(sp0&&Object.keys(sp0.sp).length)D.sp[k]=sp0.sp;
-    // valores atípicos: por lote y prueba (>=4 datos): fuera de Q1-3·IQR / Q3+3·IQR y a >=6.3 % de la mediana
-    for(let j=0;j<12;j++){const idx=[],xs=[];for(let i=a;i<z;i++){const v=D.v[j][i];if(v!=null){idx.push(i);xs.push(v)}}
-      if(xs.length<4)continue;const s2=xs.slice().sort((x,y)=>x-y),q1=pct(s2,.25),q3=pct(s2,.75),md=pct(s2,.5),iq=q3-q1;if(!md)continue;
-      for(let n=0;n<xs.length;n++){const x=xs[n];if((x<q1-3*iq||x>q3+3*iq)&&Math.abs(x-md)/Math.abs(md)>=0.063)D.f[idx[n]]|=1<<j}}
-    a=z}
-  return D}
-
-/* Entrada principal: File/Blob de Excel -> D */
-async function parseWorkbook(blob,progress){
-  const say=(p,m)=>progress&&progress(p,m);
-  say(0.02,'Abriendo archivo…');
-  const E=await zipEntries(blob);
-  const sheets=await readSheetNames(blob,E);
-  const find=n=>sheets.find(s=>norm(s.name)===n);
-  const sD=find('data');if(!sD)throw new Error('No encontré la hoja "DATA" en el archivo.');
-  const sst=E['xl/sharedStrings.bin']?await readSST(blob,E['xl/sharedStrings.bin']):[];
-  say(0.06,'Leyendo especificaciones…');
-  const small=async(sh,maxc)=>{const R=[];if(!sh||!E[sh.path])return R;await scanSheet(blob,E[sh.path],sst,c=>c<maxc,(r,cl)=>{const a=[];for(const c in cl)a[c]=cl[c];R.push(a)});return R};
-  const specs=specTable(await small(find('spec'),20),3,4,2,false),hspecs=specTable(await small(find('hspec'),16),0,2,1,true);
-  say(0.1,'Leyendo hoja DATA…');
-  const need={fecha:'f',lote:'lot','tipo de prueba':'tipo',color:'c',especificacion:'e',pos:'p','no. bobina':'b'};
-  METRICS.forEach((m,j)=>need[m.h]='v'+j);
-  let colMap=null,wanted=null;const rec=[],cnt={total:0};
-  const e=E[sD.path],seenRow={n:0};
-  await scanSheet(blob,e,sst,c=>wanted?wanted[c]===1:c<80,(r,cl)=>{
-    if(!colMap){const m={};for(const c in cl){const k=norm(cl[c]);if(k in need&&!(need[k] in m))m[need[k]]=+c}
-      if(m.f!=null&&m.lot!=null&&METRICS.some((_,j)=>m['v'+j]!=null)){colMap=m;wanted=new Uint8Array(80);for(const k in m)wanted[m[k]]=1}
-      return}
-    cnt.total++;
-    const f=num(cl[colMap.f]),lot0=cl[colMap.lot];if(f==null||lot0==null)return;
-    const lot=String(lot0).trim().split(/\s+/)[0];if(!lot)return;
-    const v=new Array(12);let any=false;
-    for(let j=0;j<12;j++){const c=colMap['v'+j];const x=c==null?null:num(cl[c]);if(x==null||x===0)v[j]=null;else{v[j]=r3(x);any=true}}
-    if(!any)return;
-    const pp=num(cl[colMap.p]),bb=num(cl[colMap.b]);
-    const txt=k=>colMap[k]==null||cl[colMap[k]]==null?'':String(cl[colMap[k]]).trim();
-    rec.push({f:Math.floor(f),lot,tn:tipoName(colMap.tipo==null?null:cl[colMap.tipo]),c:txt('c'),e:txt('e'),p:pp!=null&&pp>=0&&pp<=12?Math.round(pp):-1,b:bb!=null?Math.round(bb):0,v});
-    if((++seenRow.n&8191)===0)say(0.1+0.8*Math.min(.99,(r/965000)),'Procesando… '+seenRow.n.toLocaleString('es')+' registros')});
-  if(!colMap)throw new Error('No encontré los encabezados (Fecha, Lote, Denier…) en la hoja DATA.');
-  if(!rec.length)throw new Error('La hoja DATA no tiene registros con lote y mediciones.');
-  say(0.95,'Calculando lotes, especificaciones y valores atípicos…');
-  const D=buildD(rec,specs,hspecs);
-  say(1,'Listo');
-  return D}
-if(typeof module!=='undefined')module.exports={parseWorkbook};
-
-onmessage=async e=>{try{const D=await parseWorkbook(e.data,(p,m)=>postMessage({p,m}));postMessage({done:D})}catch(err){postMessage({err:String(err&&err.message||err)})}};
-</script><!--WK:END-->
-<script>/*DATA*/window.__DATA__=null;/*ENDDATA*/</script>
+:root{--bg:#eef1f3;--card:#fff;--ink:#17232d;--mut:#5a6873;--line:#c5ced5;--acc:#14577a;--on:#fff;--warn:#9a5b00;--ok:#1d6b45;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171c;--card:#18222a;--ink:#e8eef2;--mut:#9dacb7;--line:#34444f;--acc:#6cbbe0;--on:#08202c;--warn:#f0b455;--ok:#6fd3a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171c;--card:#18222a;--ink:#e8eef2;--mut:#9dacb7;--line:#34444f;--acc:#6cbbe0;--on:#08202c;--warn:#f0b455;--ok:#6fd3a0;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}h1{font-size:1.4rem;border-bottom:6px solid var(--acc);padding-bottom:8px}h2{font-size:1.1rem;margin:24px 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.w{grid-column:1/-1}label{display:block;font-size:.85rem;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;padding:9px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;padding:10px 14px;border-radius:4px;border:1px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer}button.s{background:none;color:var(--acc)}
+canvas{width:100%;height:120px;background:#fff;border:1px dashed #789;border-radius:4px;touch-action:none;margin:6px 0}
+img{max-width:100%;background:#fff;border-radius:4px}.p{color:var(--warn)}.ok{color:var(--ok)}
+.item{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border-color:var(--line);margin-bottom:8px}
+#msg{min-height:1.4em;font-weight:600}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#333;--line:#777;color-scheme:light}.no,#msg{display:none!important}main{max-width:none;padding:0}.box{break-inside:avoid;padding:8px}canvas{height:80px}#firmas{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+</style></head><body><main>
+<h1>Reporte de winder defectuosa</h1>
+<div id="msg" role="status">Conectando…</div>
+<section class="box"><div class="g">
+<label>Línea<select id="linea"><option value="">Seleccione</option></select></label>
+<label>Posición<select id="posicion"><option value="">Elija línea</option></select></label>
+<label>Reportado por<input id="quien"></label>
+<label>Fecha y hora del reporte<input id="hora" type="datetime-local"></label>
+<label>Turno<select id="turno"><option value="">Seleccione</option><option>Turno 1</option><option>Turno 2</option><option>Turno 3</option><option>Turno 4</option></select></label>
+<label>N° de serie de winder<input id="serie" maxlength="30"></label>
+<label class="w">Falla observada<textarea id="falla" rows="3"></textarea></label></div></section>
+<h2>Firmas</h2><div id="firmas"></div>
+<label class="no">Nombre del archivo PDF (opcional)<input id="archivo" maxlength="80" placeholder="Ej. Winder A1 turno 2"></label>
+<div class="acc no"><button id="guardar" disabled>Guardar reporte</button><button id="pdf" class="s">Descargar PDF</button><button id="limpiar" class="s">Nuevo reporte</button></div>
+<h2 class="no">Reportes registrados</h2><div id="lista" class="no"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
-let D,M,byLot,S,CH={};
-const $=s=>document.getElementById(s);
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const iso=n=>new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10),dm=n=>{const s=iso(n);return s.slice(8)+'/'+s.slice(5,7)};
-const f=(x,d=2)=>x==null||!isFinite(x)?'—':x.toFixed(d);
-function st(a){const n=a.length;if(!n)return{n:0};let s=0,mn=1/0,mx=-1/0;for(const x of a){s+=x;x<mn&&(mn=x);x>mx&&(mx=x)}const m=s/n;let q=0;for(const x of a)q+=(x-m)**2;return{n,m,sd:n>1?Math.sqrt(q/(n-1)):null,mn,mx}}
-const ok=(i,j)=>D.v[j][i]!=null&&!(S.c&&(D.f[i]>>j&1));
-const get=(r,j)=>{const o=[];for(const i of r)ok(i,j)&&o.push(D.v[j][i]);return o};
-const lotRows=()=>byLot[S.l].filter(i=>S.t===''||D.t[i]==S.t),dayRows=r=>S.day==null?r:r.filter(i=>D.d[i]==S.day);
-const spec=j=>((D.sp[S.l]||{})[j])||[null,null,null];
-const outp=(a,[lo,,hi])=>a.length?a.filter(x=>(lo!=null&&x<lo)||(hi!=null&&x>hi)).length/a.length*100:null;
-function daily(r,j){const g=new Map();for(const i of r){const d=D.d[i];if(!g.has(d))g.set(d,[]);g.get(d).push(i)}return[...g.keys()].sort((a,b)=>a-b).map(d=>({d,r:g.get(d),s:st(get(g.get(d),j))}))}
-function fill(sel,opts,v){sel.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');sel.value=v}
-function opts(){const r=byLot[S.l],T=[...new Set(r.map(i=>D.t[i]))].sort();fill($('ft'),[['','Todos'],...T.map(t=>[t,D.tp[t]])],S.t);
- const days=[...new Set(lotRows().map(i=>D.d[i]))].sort((a,b)=>a-b);fill($('fd'),[['','Todos los días ('+days.length+')'],...days.map(d=>[d,iso(d)])],S.day==null?'':S.day)}
-$('fl').onchange=e=>{S.l=+e.target.value;S.day=null;S.t='';opts();render()};
-$('fd').onchange=e=>{S.day=e.target.value===''?null:+e.target.value;render()};
-$('ft').onchange=e=>{S.t=e.target.value;S.day=null;opts();render()};
-$('fc').onchange=e=>{S.c=e.target.checked;render()};
-$('mc').onclick=e=>{const j=e.target.dataset.j;if(j!=null){S.m=+j;render()}};
-$('tb').onclick=e=>{const t=e.target.closest('tr');if(t&&t.dataset.j){S.m=+t.dataset.j;render()}};
-$('td').onclick=e=>{const t=e.target.closest('tr');if(t&&t.dataset.d!=null){const d=t.dataset.d===''?null:+t.dataset.d;S.day=S.day===d?null:d;$('fd').value=S.day==null?'':S.day;render()}};
-function table(rows,dr){let h=`<thead><tr><th>Prueba</th><th>n</th><th>Promedio${S.day!=null?' día':''}</th><th>σ</th><th>CV %</th><th>Mín</th><th>Máx</th><th>Espec. mín – nom – máx</th><th>% fuera</th><th>Cpk</th>${S.day!=null?'<th>Prom. lote</th><th>Δ vs lote</th>':''}</tr></thead><tbody>`;
- M.forEach((m,j)=>{const a=get(dr,j),s=st(a),L=st(get(rows,j)),sp=spec(j),o=outp(a,sp),d=m.d;let cpk=null;
-  if(s.n>=5&&s.sd>0){const c=[];sp[2]!=null&&c.push((sp[2]-s.m)/(3*s.sd));sp[0]!=null&&c.push((s.m-sp[0])/(3*s.sd));c.length&&(cpk=Math.min(...c))}
-  const cl=!s.n?'':o==null?'':o>10?'bad':o>0?'warn':'ok';
-  h+=`<tr data-j=${j} class="${j==S.m?'sel':''}"><td><span class="dot ${cl}"></span>${m.n} <span class=mu>${m.u}</span></td><td>${s.n}</td><td>${f(s.m,d)}</td><td>${f(s.sd,d+1)}</td><td>${s.n>1&&s.m?f(s.sd/Math.abs(s.m)*100,1):'—'}</td><td>${f(s.mn,d)}</td><td>${f(s.mx,d)}</td><td>${sp.every(x=>x==null)?'—':sp.map(x=>f(x,d)).join(' – ')}</td><td class="${o>10?'t-bad':o>0?'t-warn':''}">${o==null?'—':f(o,1)}</td><td class="${cpk!=null&&cpk<1?'t-bad':cpk!=null&&cpk<1.33?'t-warn':''}">${f(cpk,2)}</td>${S.day!=null?`<td>${f(L.m,d)}</td><td>${s.n&&L.n&&L.m?f((s.m-L.m)/Math.abs(L.m)*100,1)+' %':'—'}</td>`:''}</tr>`});
- $('tb').innerHTML=h+'</tbody>'}
-function mk(id,c){CH[id]&&CH[id].destroy();CH[id]=new Chart($(id),c)}
-const ln=(l,d,c,x={})=>({type:'line',label:l,data:d,borderColor:c,borderWidth:1.2,borderDash:[5,4],pointRadius:0,fill:false,...x});
-function charts(rows,dr){const j=S.m,m=M[j],sp=spec(j),dd=daily(rows,j),L=st(get(rows,j)),ac=css('--ac'),a2=css('--ac2'),bad=css('--bad'),mu=css('--mu'),gr=css('--gr');
- Chart.defaults.color=mu;Chart.defaults.borderColor=gr;Chart.defaults.font.family='system-ui,sans-serif';
- const lab=dd.map(x=>dm(x.d)),n=dd.length,cst=v=>v==null?null:dd.map(()=>v),ttl=`${m.n} (${m.u||'—'})`;
- $('nd').textContent=L.n?'':'Sin datos de esta prueba para la selección actual.';
- $('t1').textContent=`${ttl} · promedio por día ± 1 σ — lote ${D.ls[S.l].n}`;$('t2').textContent=`${ttl} · comportamiento del lote: cada medición, con promedio y ±3 σ`;
- const sx=(l,v,c)=>v==null?[]:[ln(l,cst(v),c)];
- mk('c1',{type:'line',data:{labels:lab,datasets:[{label:'Promedio',data:dd.map(x=>x.s.m??null),borderColor:ac,backgroundColor:ac,borderWidth:2,tension:.2,spanGaps:true,pointRadius:dd.map(x=>x.d==S.day?8:3),pointBackgroundColor:dd.map(x=>x.d==S.day?a2:ac),order:1},
-  ln('+1 σ',dd.map(x=>x.s.sd!=null?x.s.m+x.s.sd:null),ac+'88',{borderDash:[2,3],spanGaps:true}),ln('−1 σ',dd.map(x=>x.s.sd!=null?x.s.m-x.s.sd:null),ac+'88',{borderDash:[2,3],spanGaps:true,fill:'-1',backgroundColor:ac+'1a'}),
-  ...sx('Espec. máx',sp[2],bad),...sx('Espec. mín',sp[0],bad),...sx('Nominal',sp[1],mu)]},
-  options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},onClick:(e,el,ch)=>{const p=ch.getElementsAtEventForMode(e,'index',{intersect:false})[0];if(p){const d=dd[p.index].d;S.day=S.day===d?null:d;$('fd').value=S.day==null?'':S.day;render()}},plugins:{legend:{labels:{boxWidth:12,filter:i=>!/σ/.test(i.text)||i.text=='+1 σ'}}}}});
- const d0=dd.length?dd[0].d:0,pts=[];dd.forEach(g=>g.r.forEach((i,k)=>{if(ok(i,j))pts.push({x:g.d-d0+(k+.5)/g.r.length*.9,y:D.v[j][i],i,d:g.d})}));
- const xe=dd.length?dd[n-1].d-d0+1:1,hl=(l,v,c,x)=>v==null||!isFinite(v)?[]:[ln(l,[{x:0,y:v},{x:xe,y:v}],c,x)];
- mk('c2',{type:'scatter',data:{datasets:[{label:'Mediciones',data:pts,pointRadius:S.day==null?2:2.5,pointBackgroundColor:pts.map(p=>S.day==null||p.d==S.day?(S.day==null?ac+'aa':a2):ac+'33'),borderWidth:0,order:2},
-  ...hl('Promedio lote',L.m,ac,{borderDash:[],borderWidth:2}),...hl('+3 σ',L.sd!=null?L.m+3*L.sd:null,mu),...hl('−3 σ',L.sd!=null?L.m-3*L.sd:null,mu),...hl('Espec. máx',sp[2],bad),...hl('Espec. mín',sp[0],bad)]},
-  options:{maintainAspectRatio:false,scales:{x:{min:0,max:xe,ticks:{stepSize:1,callback:v=>Number.isInteger(v)?dm(d0+v):''}}},plugins:{legend:{labels:{boxWidth:12}},tooltip:{filter:t=>t.raw&&t.raw.i!=null,callbacks:{label:t=>`${iso(t.raw.d)} · Pos ${D.p[t.raw.i]<0?'—':D.p[t.raw.i]} · Bob ${D.b[t.raw.i]??'—'}: ${t.raw.y}`}}}}});
- const A=get(rows,j),B=get(dr,j);let hist={labels:[],datasets:[]};
- if(A.length){const mn=Math.min(...A),mx=Math.max(...A),k=Math.max(6,Math.min(22,Math.ceil(Math.log2(A.length)+1))),w=(mx-mn)/k||1,cnt=v=>{const c=Array(k).fill(0);v.forEach(x=>c[Math.min(k-1,Math.floor((x-mn)/w))]++);return c.map(z=>v.length?z/v.length*100:0)};
-  hist.labels=[...Array(k)].map((_,q)=>f(mn+w*(q+.5),m.d+1));hist.datasets=[{label:'Lote',data:cnt(A),backgroundColor:ac+'99'}];S.day!=null&&B.length&&hist.datasets.push({label:'Día '+dm(S.day),data:cnt(B),backgroundColor:a2+'cc'})}
- mk('c3',{type:'bar',data:hist,options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>v+'%'}},x:{ticks:{maxRotation:60,font:{size:10}}}},plugins:{legend:{labels:{boxWidth:12}}}}});
- mk('c4',{type:'bar',data:{labels:lab,datasets:[{label:'σ del día',data:dd.map(x=>x.s.sd??null),backgroundColor:dd.map(x=>x.d==S.day?a2:ac+'99')},...(L.sd!=null?[ln('σ lote',cst(L.sd),mu)]:[])]},options:{maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:12}}}}});
- const P=new Map();for(const i of dr)if(ok(i,j)&&D.p[i]>=0){const p=D.p[i];if(!P.has(p))P.set(p,[]);P.get(p).push(D.v[j][i])}
- const pk=[...P.keys()].filter(p=>P.get(p).length>=2).sort((a,b)=>a-b),pm=pk.map(p=>st(P.get(p)).m);
- mk('c5',{type:'bar',data:{labels:pk.map(p=>'P'+p),datasets:[{label:S.day!=null?'Prom. '+dm(S.day):'Promedio',data:pm,backgroundColor:ac+'99'},...(L.m!=null?[ln('Prom. lote',pk.map(()=>L.m),mu)]:[])]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:false}},plugins:{legend:{labels:{boxWidth:12}}}}});
- $('t6').textContent=`Resumen diario · ${ttl}`;const d=m.d;
- $('td').innerHTML=`<thead><tr><th>Fecha</th><th>n</th><th>Promedio</th><th>σ</th><th>Mín</th><th>Máx</th><th>% fuera espec.</th></tr></thead><tbody>`+dd.map(g=>{const a=get(g.r,j),o=outp(a,sp);return`<tr data-d=${g.d} class="${g.d==S.day?'sel':''}"><td>${iso(g.d)}</td><td>${g.s.n}</td><td>${f(g.s.m,d)}</td><td>${f(g.s.sd,d+1)}</td><td>${f(g.s.mn,d)}</td><td>${f(g.s.mx,d)}</td><td class="${o>10?'t-bad':o>0?'t-warn':''}">${o==null?'—':f(o,1)}</td></tr>`}).join('')+`<tr data-d="" style="font-weight:700"><td>Lote completo</td><td>${L.n}</td><td>${f(L.m,d)}</td><td>${f(L.sd,d+1)}</td><td>${f(L.mn,d)}</td><td>${f(L.mx,d)}</td><td>${f(outp(get(rows,j),sp),1)}</td></tr></tbody>`}
-function render(){const rows=lotRows(),dr=dayRows(rows),l=D.ls[S.l];let ex=0;rows.forEach(i=>{for(let j=0;j<M.length;j++)D.v[j][i]!=null&&(D.f[i]>>j&1)&&ex++});
- $('sub').textContent=`Datos del ${iso(D.min)} al ${iso(D.max)} · ${D.l.length.toLocaleString('es')} registros · ${D.ls.length} lotes`;
- $('info').innerHTML=[['Lote',l.n],['Especificación',l.s],['Color',l.c],['Período',iso(l.b)+' → '+iso(l.e)],['Registros (selección)',dr.length],['Valores atípicos '+(S.c?'excluidos':'incluidos'),ex]].map(x=>`<span class=chip>${x[0]}: <b>${x[1]}</b></span>`).join('');
- $('tt').textContent=S.day==null?`Resultados por prueba — lote ${l.n}, todos los días`:`Resultados por prueba — lote ${l.n}, día ${iso(S.day)}`;
- [...$('mc').children].forEach(b=>b.classList.toggle('on',+b.dataset.j==S.m));table(rows,dr);charts(rows,dr)}
-function init(d){D=d;M=D.m;byLot=D.ls.map(()=>[]);D.l.forEach((l,i)=>byLot[l].push(i));S={l:0,day:null,t:'',c:$('fc').checked,m:0};
- const lo=D.ls.map((l,k)=>[k,`${l.n} · ${l.s} · ${iso(l.b)} a ${iso(l.e)}`]).sort((a,b)=>D.ls[b[0]].e-D.ls[a[0]].e||D.ls[b[0]].b-D.ls[a[0]].b);fill($('fl'),lo,lo[0][0]);S.l=+$('fl').value;
- $('mc').innerHTML=M.map((m,j)=>`<button data-j=${j}>${m.n}</button>`).join('');
- $('app').classList.remove('hide');opts();render()}
-matchMedia('(prefers-color-scheme: dark)').onchange=()=>D&&render();
+const ROLES=["Operador","Supervisor","Ingeniero de turno","Supervisor de mantenimiento"];
+const CAMPOS=["linea","posicion","quien","hora","turno","falla","serie"];
+const POS={A1:12,A2:2,A3:2,A4:8,A5:8,B1:12,B2:2,B3:2,B4:8,B5:8,C1:12,C2:4,C3:8,C4:8};
+const $=i=>document.getElementById(i);
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
+let db,dl,datos={},id=null,pads=[];
+const ahora=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const fecha=s=>String(s||"").replace("T"," ");
+const png=f=>f&&String(f.img).startsWith("data:image/png;base64,");
+const msg=t=>$("msg").textContent=t;
+for(const l in POS)$("linea").add(new Option(l,l));
+function posiciones(){const p=$("posicion"),n=POS[$("linea").value]||0;p.length=0;p.add(new Option(n?"Seleccione":"Elija línea",""));for(let i=1;i<=n;i++)p.add(new Option("Posición "+i,String(i)))}
+$("linea").onchange=posiciones;
 
-/*LOADER:START*/
-const say=(t,err)=>{$('pm').textContent=err?'':t;$('er').textContent=err||''};
-const prog=(p,m)=>{$('pg').classList.remove('hide');$('pg').firstChild.style.width=Math.round(p*100)+'%';say(m)};
-const idb=(mode,fn)=>new Promise((ok,ko)=>{try{const r=indexedDB.open('poy',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>ko(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}}catch(e){ko(e)}});
-function done(d,name){init(d);$('ld').classList.add('mini');$('pg').classList.add('hide');
- say('Archivo cargado: '+name+' · '+d.d.length.toLocaleString('es')+' registros. Puedes cargar otro para reemplazarlo.');
- idb('readwrite',s=>s.put({D:d,name,ts:Date.now()},'last')).catch(()=>{})}
-function load(file){
-  $('er').textContent='';prog(0,'Preparando…');$('dz').style.pointerEvents='none';
-  const fin=()=>{$('dz').style.pointerEvents=''},fail=m=>{fin();$('pg').classList.add('hide');say('',m)};
-  if(typeof DecompressionStream==='undefined')return fail('Este navegador es muy antiguo para leer .xlsb. Usa una versión reciente de Chrome, Edge, Firefox o Safari.');
-  const main=()=>{try{const parse=new Function($('wk').textContent+';return parseWorkbook')();parse(file,prog).then(d=>{fin();done(d,file.name)},e=>fail(e.message||String(e)))}catch(e){fail(e.message||String(e))}};
-  let w;try{w=new Worker(URL.createObjectURL(new Blob([$('wk').textContent],{type:'text/javascript'})))}catch(e){return main()}
-  w.onmessage=e=>{const m=e.data;if(m.err){w.terminate();fail(m.err)}else if(m.done){w.terminate();fin();done(m.done,file.name)}else prog(m.p,m.m)};
-  w.onerror=()=>{w.terminate();main()};
-  w.postMessage(file)}
-$('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&load(f)};
-const dz=$('dz');
-['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('on')}));
-['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('on')}));
-dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];f&&load(f)});
-$('dl').onclick=()=>{
-  let h=SRC;const cut=(a,b)=>{h=h.replace(new RegExp(a+'[\\s\\S]*?'+b),'')};
-  cut('<!'+'--LOAD:START-->','<!'+'--LOAD:END-->');cut('<!'+'--BTN:START-->','<!'+'--BTN:END-->');cut('<!'+'--WK:START-->','<!'+'--WK:END-->');
-  cut('/\\*LOADER:START\\*/','/\\*LOADER:END\\*/');
-  const js=JSON.stringify(D).replace(/</g,'\\u003c');
-  h=h.replace(/\/\*DATA\*\/[\s\S]*?\/\*ENDDATA\*\//,()=>'/*DATA*/window.__DATA__='+js+';/*ENDDATA*/').replace('id="app" class="hide"','id="app"');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e4)};
-if(!window.__DATA__)idb('readonly',s=>s.get('last')).then(r=>{if(r&&r.D&&!D){init(r.D);$('ld').classList.add('mini');say('Último archivo cargado: '+r.name+' ('+new Date(r.ts).toLocaleString('es')+'). Puedes cargar uno nuevo.')}}).catch(()=>{});
-/*LOADER:END*/
+function firmas(r){
+  const F=$("firmas");F.textContent="";
+  pads=ROLES.map((rol,i)=>{
+    const box=el("div",null,"box"),f=r["f"+i];box.append(el("strong",rol));F.append(box);
+    if(f){box.append(el("div",`${f.nombre}, ${fecha(f.hora)}`));if(png(f)){const im=el("img");im.src=f.img;im.alt="Firma de "+f.nombre;box.append(im)}return null}
+    const nom=el("input"),cv=el("canvas"),x=el("button","Borrar firma","s no"),p={nom,cv,trazo:false};
+    nom.placeholder="Nombre";nom.setAttribute("aria-label","Nombre, "+rol);
+    cv.width=400;cv.height=120;const g=cv.getContext("2d");let on=false;g.lineWidth=2;g.lineCap="round";g.strokeStyle="#102a43";
+    const pt=e=>{const q=cv.getBoundingClientRect();return[(e.clientX-q.left)*400/q.width,(e.clientY-q.top)*120/q.height]};
+    cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
+    cv.onpointermove=e=>{if(on){g.lineTo(...pt(e));g.stroke();p.trazo=true}};
+    cv.onpointerup=cv.onpointercancel=()=>on=false;
+    x.onclick=()=>{g.clearRect(0,0,400,120);p.trazo=false};
+    box.append(nom,cv,x);return p;
+  });
+}
 
-/*PWA*/
-(function(){
- const icon=s=>{const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#0e1419';x.fillRect(0,0,s,s);x.translate(s*.15,s*.15);x.scale(.7*s/64,.7*s/64);x.fillStyle='#4c9ef7';[[12,34,18],[27,22,30],[42,12,40]].forEach(([a,b,h])=>x.fillRect(a,b,9,h));x.fillStyle='#f2a24d';x.fillRect(8,54,48,3);return c.toDataURL('image/png')};
- try{const base=new URL('./',location.href).href,i192=icon(192),i512=icon(512);
-  const man={name:'Dashboard POY · Calidad por lote',short_name:'POY',lang:'es',start_url:base,scope:base,display:'standalone',background_color:'#0e1419',theme_color:'#0e1419',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
-  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l);
-  const a=document.createElement('link');a.rel='apple-touch-icon';a.href=icon(180);document.head.appendChild(a)}catch(e){}
- if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();
+function abrir(nuevoId){
+  if(nuevoId!==id)$("archivo").value="";
+  id=nuevoId;const r=id?datos[id]:{hora:ahora()};
+  $("linea").value=r.linea||"";posiciones();
+  for(const k of CAMPOS.slice(1))$(k).value=r[k]||"";
+  for(const k of CAMPOS)$(k).disabled=!!id;
+  $("guardar").textContent=id?"Guardar firmas":"Guardar reporte";firmas(r);
+}
 
-if(window.__DATA__)init(window.__DATA__);
+function lista(){
+  const L=$("lista");L.textContent="";
+  const ids=Object.keys(datos).sort((a,b)=>String(datos[b].hora).localeCompare(String(datos[a].hora)));
+  if(!ids.length)L.append(el("p","Aún no hay reportes."));
+  for(const k of ids){const r=datos[k],n=ROLES.filter((_,i)=>r["f"+i]).length,b=el("button",null,"item");
+    b.append(el("strong",`Línea ${r.linea}, posición ${r.posicion}`),el("div",`${fecha(r.hora)}, reportó ${r.quien}`),el("div",n==4?"Firmas completas":`Faltan ${4-n} firmas`,n==4?"ok":"p"));
+    b.onclick=()=>{abrir(k);scrollTo(0,0)};L.append(b)}
+}
+
+function nuevasFirmas(){
+  const o={};
+  for(let i=0;i<4;i++){const p=pads[i];if(!p)continue;const n=p.nom.value.trim();
+    if(!n&&!p.trazo)continue;
+    if(!n||!p.trazo){msg(ROLES[i]+": falta el nombre o la firma.");return null}
+    o["f"+i]={nombre:n,hora:ahora(),img:p.cv.toDataURL()}}
+  return o;
+}
+
+$("guardar").onclick=async()=>{
+  const d={};if(!id)for(const k of CAMPOS)d[k]=$(k).value.trim();
+  if(!id&&["linea","posicion","quien","hora","turno"].some(k=>!d[k]))return msg("Complete línea, posición, quién reporta, hora y turno.");
+  const f=nuevasFirmas();if(!f)return;Object.assign(d,f);
+  if(!Object.keys(d).length)return msg("No hay firmas nuevas para guardar.");
+  const k=id||"r"+Date.now()+Math.floor(Math.random()*1000);$("guardar").disabled=true;
+  try{
+    if(db){const ref=db.collection("reportes").doc(k);await(id?ref.update(d):ref.set(d))}
+    const n={...datos,[k]:{...datos[k],...d}};
+    if(!db)localStorage.setItem("winder",JSON.stringify(n));
+    datos=n;lista();abrir(k);msg("Guardado.");
+  }catch(e){msg("No se pudo guardar. Intente de nuevo.")}
+  $("guardar").disabled=false;
+};
+$("limpiar").onclick=()=>{abrir(null);msg("")};
+
+$("pdf").onclick=async()=>{
+  try{
+    const P=new window.jspdf.jsPDF({unit:"mm",format:"letter"}),r=id?datos[id]:{};
+    P.setFontSize(16).text("Reporte de winder defectuosa",15,18);P.setLineWidth(1).line(15,22,201,22);P.setLineWidth(.2);
+    const v=k=>k=="hora"?fecha($(k).value):$(k).value;
+    [["Línea","linea"],["Posición","posicion"],["Turno","turno"],["Reportado por","quien"],["Fecha y hora","hora"]].forEach(([t,k],i)=>{const y=28+i*10;P.rect(15,y,50,10).rect(65,y,136,10);P.setFontSize(11).text(t,18,y+6.5);P.text(v(k),68,y+6.5)});
+    P.line(105,48,105,58).line(145,48,145,58);P.text("N° de serie",108,54.5);P.text(v("serie"),148,54.5);
+    P.text("Falla observada",15,86);P.rect(15,89,186,45);P.text(P.splitTextToSize(v("falla"),180).slice(0,8),18,95);
+    ROLES.forEach((rol,i)=>{
+      const x=15+(i%2)*95,y=142+Math.floor(i/2)*55,p=pads[i];
+      const f=r["f"+i]||(p&&{nombre:p.nom.value,hora:"",img:p.trazo?p.cv.toDataURL():""});
+      P.rect(x,y,91,50);P.text(rol,x+3,y+6);
+      if(png(f))P.addImage(f.img,"PNG",x+5,y+9,80,24);
+      P.line(x+5,y+35,x+86,y+35);P.text("Nombre: "+(f.nombre||""),x+5,y+41);P.text("Hora: "+fecha(f.hora),x+5,y+47);
+    });
+    const propio=$("archivo").value.trim().replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"-");
+    const nombre=(propio||`winder-${v("linea")||"formato"}-${v("posicion")||"blanco"}`)+".pdf";
+    if(dl)await dl.save({filename:nombre,data:P.output("blob")});else P.save(nombre);
+  }catch(e){msg("No se generó el PDF. Intente de nuevo.")}
+};
+
+abrir(null);
+(async()=>{
+  try{if(window.claude){db=await window.claude.use("db");dl=await window.claude.use("downloads")}}catch(e){}
+  $("guardar").disabled=false;
+  if(db){msg("");db.collection("reportes").onSnapshot(s=>{datos={};s.docs.forEach(x=>datos[x.id]=x.data());lista()},()=>msg("No se pudieron cargar los reportes."))}
+  else{try{datos=JSON.parse(localStorage.getItem("winder"))||{}}catch(e){}msg("Modo local: los reportes solo se guardan en este dispositivo.");lista()}
+})();
 </script></body></html>
